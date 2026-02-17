@@ -1,0 +1,70 @@
+158.193.152.141
+
+skupina 18
+
+3181-3190
+
+
+debug
+
+show ip ospf neighbor 
+show ip ospf neighbor detail
+
+show ip ospf int brief
+show ip ospf int [int]
+
+show ip protocols
+show ip ospf 
+
+show ip route
+show ip route ospf
+show 10.255.255.0 255.255.255.0 longer-prefixes
+
+show ip ospf database
+show ip ospf database?
+
+
+
+ULOHA 1
+nakonfigurovať ospf s viacero oblasťami
+-najlepšie konfigurovať areu po arei
+
+
+ULOHA 2
+Area 0, zmenit R4 na DR, R2 na BDR 
+ospf priorita - najvyssia = DR, druha najvyssia = BDR
+
+ULOHA3
+ip ospf network point-to-point na ostatné Multiaccess segmenty pri R3,R4,R2 (treba z oboch strán)
+
+ULOHA4
+routerid pre smerovače s loopback 0, toto rozhranie zmeníme na passive z pohladu ospf
+router-id ip_loop
+passive-interface lo0
+
+ULOHA5
+Area 1 - Totally Stubby
+(default OIA budeme mať pri ospf route ak je to správne nakonfigurované)
+
+ULOHA6
+Area4 - prepojenie virtuálnou linkou, R10 bude Border router v AREA 3,4,0
+
+ULOHA7 
+statická redistribúcia z/do R5
+z R5 default route cez R1 
+redistribute static (možno aj connected) na R1
+záznamy budú O external na R5
+
+ULOHA8
+R3 primárny smerovač, R4 sekundárny smerovač so sumarizovanými internými smerovacími záznamami z Area 2 do
+jedného sumarizačného
+riešenie: cost a area-range (longest prefix match), summary na R4 pre area2 na 16kovy prefix
+
+ULOHA9
+skratenie hello a dead intervalov -> rychlejsi recovery
+
+ULOHA10 
+Area 2 - stub !!ROBIT AKO POSLEDNU ULOHU!!
+router ospf 1
+	area 2 stub
+	
